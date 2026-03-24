@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Teste 01</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    
+body {
+ margin: 0;
+
+ font-family: 'Playfair Display', serif;
+
+ background: linear-gradient(180deg, #f6f0ff, #efe6ff);
+}
+
+/* camada com corações */
+body::before {
+ content: "💗 💕 💖 💞 💓 💘 💝";
+
+ position: fixed;
+
+ font-size: 40px;
+
+ opacity: 0.15;
+
+ top: 20px;
+ left: 20px;
+ right: 20px;
+ bottom: 20px;
+
+ pointer-events: none;
+
+ display: flex;
+
+ flex-wrap: wrap;
+
+ gap: 40px;
+}
+
+main {
+
+ width: 100%;
+
+ min-height: 100vh;
+
+ padding: 60px;
+
+ background-color: rgba(255,255,255,0.85);
+
+ backdrop-filter: blur(6px);
+
+}
+
+h1 {
+
+ text-align: center;
+
+ font-size: 40px;
+
+ color: #b03060;
+}
+
+h2 {
+
+ margin-top: 40px;
+
+ color: #c71585;
+}
+
+p {
+
+ text-align: center;
+
+ font-size: 18px;
+}
+
+ul, ol {
+
+ background-color: white;
+
+ padding: 20px;
+
+ border-radius: 16px;
+
+ box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+
+}
+
+/* botão */
+
+ol li {
+
+ list-style: none;
+
+ margin: 10px 0;
+
+ padding: 12px;
+
+ text-align: center;
+
+ border-radius: 10px;
+
+ background-color: #ff6b9a;
+
+ color: white;
+
+ font-weight: bold;
+
+ cursor: pointer;
+
+ transition: 0.3s;
+}
+
+ol li:hover {
+
+ background-color: #ff4f87;
+
+ transform: scale(1.05);
+
+}
+#mensagem{
+
+ margin-top: 30px;
+
+ font-size: 22px;
+
+ text-align: center;
+
+ color: #6a5acd;
+
+ font-weight: bold;
+
+}
+    
+#nao{
+ position: relative;
+}
+    </style>
+
+</head>
+
+<body>
+  <main>
+    <h1>Motivos pelos quais eu gosto de você</h1>
+
+<p>
+ <strong><em>Isso é apenas uma prévia, ok?!</em></strong>
+</p>
+
+<h2>Você é</h2>
+
+<ul>
+<li>Inteligente</li>
+<li>Esforçado</li>
+<li>Lindo</li>
+<li>Engraçado</li>
+<li>Compreensivo</li>
+<li>Educado</li>
+<li>Cuidadoso</li>
+<li>Protetor</li>
+</ul>
+
+<h2>Você tem</h2>
+
+  <ul>
+    <li>Um sorriso cativante</li>
+    <li>Um olhar marcante</li>
+    <li>Uma boca beijável</li>
+    <li>Um gosto musical único</li>
+    <li>Uma covinha PERFEITA</li>
+  </ul>
+
+<h2>Você gostou?</h2>
+
+<ol>
+  <li onclick="resposta('sim')">SIM 💜</li>
+  
+  <li id="nao" onmouseover="fugir()">NÃO 😆</li>
+</ol>
+
+<p id="mensagem"></p>
+</main>
+
+  <script>
+
+function resposta(opcao){
+
+ if(opcao == "sim"){
+
+ document.getElementById("mensagem").innerHTML =
+ "Eu sabia!!! 💖 Você acabou de ganhar muitos beijos 😘";
+
+ }
+
+ else{
+
+ document.getElementById("mensagem").innerHTML =
+ "Como assim não?! 😭 vou tentar te conquistar mais 💜";
+
+ }
+
+}
+
+function fugir(){
+
+ let botao = document.getElementById("nao");
+
+ let largura = window.innerWidth - 150;
+ let altura = window.innerHeight - 150;
+
+ let x = Math.random() * largura;
+ let y = Math.random() * altura;
+
+ botao.style.position = "absolute";
+ botao.style.left = x + "px";
+ botao.style.top = y + "px";
+
+ // voltar depois de 4 segundos
+ setTimeout(voltar, 4000);
+
+}
+
+function voltar(){
+
+ let botao = document.getElementById("nao");
+
+ botao.style.position = "relative";
+ botao.style.left = "0";
+ botao.style.top = "0";
+
+}
+
+</script>
+
+</body>
+
+</html>
